@@ -1,5 +1,6 @@
 package com.arjunkadam.library;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +20,7 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookResponse add(@RequestBody CreateBookRequest request) {
+    public BookResponse add(@Valid @RequestBody CreateBookRequest request) {
         Book book = repository.save(new Book(request.title(), request.author()));
         return BookResponse.from(book);
     }

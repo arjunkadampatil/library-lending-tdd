@@ -1,4 +1,6 @@
 package com.arjunkadam.library;
 
-public record CreateBookRequest(String title, String author) {
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateBookRequest(@NotBlank String title, @NotBlank String author) {
 }
