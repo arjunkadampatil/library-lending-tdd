@@ -102,4 +102,13 @@ class BookControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.available").value(true));
     }
+
+    @Test
+    void refusesToReturnABookThatIsNotOut() throws Exception {
+        Book book = repository.save(new Book("Clean Code", "Robert C. Martin"));
+
+        mvc.perform(post("/api/books/{id}/return", book.getId()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("This book is not borrowed"));
+    }
 }
