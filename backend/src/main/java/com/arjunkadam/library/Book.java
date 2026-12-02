@@ -21,4 +21,7 @@ public class Book {
         }
         borrowed = true;
     }
+
+    public void giveBack() {
+    }
 }

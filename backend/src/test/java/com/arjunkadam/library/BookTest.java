@@ -26,4 +26,11 @@ class BookTest {
         book.borrow();
         assertThrows(BookAlreadyBorrowedException.class, book::borrow);
     }
+
+    @Test
+    void returningABookMakesItAvailableAgain() {
+        book.borrow();
+        book.giveBack();
+        assertTrue(book.isAvailable());
+    }
 }
