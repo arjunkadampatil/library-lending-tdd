@@ -44,3 +44,17 @@ test('adds a new book', async () => {
     body: JSON.stringify({ title: 'Refactoring', author: 'Martin Fowler' }),
   });
 });
+
+test('borrows an available book', async () => {
+  fetch
+    .mockReturnValueOnce(jsonResponse([cleanCode]))
+    .mockReturnValueOnce(jsonResponse({ ...cleanCode, available: false }));
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(await screen.findByRole('button', { name: 'Borrow' }));
+
+  expect(await screen.findByText('Borrowed')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Return' })).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith('/api/books/1/borrow', { method: 'POST' });
+});
