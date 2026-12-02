@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
-    @ExceptionHandler(BookAlreadyBorrowedException.class)
+    @ExceptionHandler({BookAlreadyBorrowedException.class, BookNotBorrowedException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> conflict(RuntimeException exception) {
         return Map.of("error", exception.getMessage());
