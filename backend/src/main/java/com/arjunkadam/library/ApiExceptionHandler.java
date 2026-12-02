@@ -15,4 +15,10 @@ public class ApiExceptionHandler {
     public Map<String, String> conflict(RuntimeException exception) {
         return Map.of("error", exception.getMessage());
     }
+
+    @ExceptionHandler(BookNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> notFound(BookNotFoundException exception) {
+        return Map.of("error", exception.getMessage());
+    }
 }
