@@ -42,4 +42,14 @@ class BookControllerTest {
                 .andExpect(jsonPath("$.author").value("Robert C. Martin"))
                 .andExpect(jsonPath("$.available").value(true));
     }
+
+    @Test
+    void rejectsABookWithoutATitle() throws Exception {
+        mvc.perform(post("/api/books")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "", "author": "Robert C. Martin"}
+                                """))
+                .andExpect(status().isBadRequest());
+    }
 }
