@@ -64,4 +64,13 @@ class BookControllerTest {
                 .andExpect(jsonPath("$[0].title").value("Clean Code"))
                 .andExpect(jsonPath("$[1].title").value("Refactoring"));
     }
+
+    @Test
+    void borrowsAnAvailableBook() throws Exception {
+        Book book = repository.save(new Book("Clean Code", "Robert C. Martin"));
+
+        mvc.perform(post("/api/books/{id}/borrow", book.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(false));
+    }
 }
