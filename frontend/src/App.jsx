@@ -4,6 +4,7 @@ export default function App() {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetch('/api/books')
@@ -26,13 +27,19 @@ export default function App() {
 
   async function changeLoan(id, action) {
     const response = await fetch(`/api/books/${id}/${action}`, { method: 'POST' });
-    const updated = await response.json();
-    setBooks((current) => current.map((book) => (book.id === id ? updated : book)));
+    const body = await response.json();
+    if (!response.ok) {
+      setError(body.error);
+      return;
+    }
+    setError('');
+    setBooks((current) => current.map((book) => (book.id === id ? body : book)));
   }
 
   return (
     <main>
       <h1>Library</h1>
+      {error && <p role="alert">{error}</p>}
       <form onSubmit={addBook}>
         <label>
           Title
