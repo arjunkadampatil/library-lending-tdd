@@ -16,6 +16,9 @@ public class Book {
     }
 
     public void borrow() {
+        if (borrowed) {
+            throw new BookAlreadyBorrowedException();
+        }
         borrowed = true;
     }
 }
