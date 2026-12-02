@@ -84,4 +84,11 @@ class BookControllerTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.error").value("This book is already borrowed"));
     }
+
+    @Test
+    void reportsAnUnknownBookAsNotFound() throws Exception {
+        mvc.perform(post("/api/books/{id}/borrow", 999))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("Book 999 not found"));
+    }
 }
