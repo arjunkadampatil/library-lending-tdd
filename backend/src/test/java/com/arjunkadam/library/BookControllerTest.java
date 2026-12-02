@@ -73,4 +73,15 @@ class BookControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.available").value(false));
     }
+
+    @Test
+    void refusesToBorrowABookThatIsAlreadyOut() throws Exception {
+        Book book = new Book("Clean Code", "Robert C. Martin");
+        book.borrow();
+        Book saved = repository.save(book);
+
+        mvc.perform(post("/api/books/{id}/borrow", saved.getId()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("This book is already borrowed"));
+    }
 }
