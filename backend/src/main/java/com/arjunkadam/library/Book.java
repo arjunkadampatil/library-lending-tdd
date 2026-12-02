@@ -23,6 +23,9 @@ public class Book {
     }
 
     public void giveBack() {
+        if (!borrowed) {
+            throw new BookNotBorrowedException();
+        }
         borrowed = false;
     }
 }
