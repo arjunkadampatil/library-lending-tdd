@@ -30,6 +30,12 @@ export default function App() {
     setBooks((current) => current.map((book) => (book.id === id ? updated : book)));
   }
 
+  async function returnBook(id) {
+    const response = await fetch(`/api/books/${id}/return`, { method: 'POST' });
+    const updated = await response.json();
+    setBooks((current) => current.map((book) => (book.id === id ? updated : book)));
+  }
+
   return (
     <main>
       <h1>Library</h1>
@@ -52,7 +58,7 @@ export default function App() {
             {book.available ? (
               <button onClick={() => borrowBook(book.id)}>Borrow</button>
             ) : (
-              <button>Return</button>
+              <button onClick={() => returnBook(book.id)}>Return</button>
             )}
           </li>
         ))}
