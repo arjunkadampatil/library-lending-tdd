@@ -33,4 +33,9 @@ class BookTest {
         book.giveBack();
         assertTrue(book.isAvailable());
     }
+
+    @Test
+    void aBookThatIsNotBorrowedCannotBeGivenBack() {
+        assertThrows(BookNotBorrowedException.class, book::giveBack);
+    }
 }
