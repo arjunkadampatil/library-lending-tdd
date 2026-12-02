@@ -58,3 +58,16 @@ test('borrows an available book', async () => {
   expect(screen.getByRole('button', { name: 'Return' })).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith('/api/books/1/borrow', { method: 'POST' });
 });
+
+test('returns a borrowed book', async () => {
+  fetch
+    .mockReturnValueOnce(jsonResponse([{ ...cleanCode, available: false }]))
+    .mockReturnValueOnce(jsonResponse(cleanCode));
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(await screen.findByRole('button', { name: 'Return' }));
+
+  expect(await screen.findByText('Available')).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith('/api/books/1/return', { method: 'POST' });
+});
