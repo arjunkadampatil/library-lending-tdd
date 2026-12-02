@@ -71,3 +71,16 @@ test('returns a borrowed book', async () => {
   expect(await screen.findByText('Available')).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith('/api/books/1/return', { method: 'POST' });
 });
+
+test('shows the error message when the API rejects a request', async () => {
+  fetch
+    .mockReturnValueOnce(jsonResponse([cleanCode]))
+    .mockReturnValueOnce(jsonResponse({ error: 'This book is already borrowed' }, 409));
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(await screen.findByRole('button', { name: 'Borrow' }));
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('This book is already borrowed');
+  expect(screen.getByText('Available')).toBeInTheDocument();
+});
