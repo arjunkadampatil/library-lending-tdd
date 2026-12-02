@@ -3,7 +3,6 @@ package com.arjunkadam.library;
 import java.util.List;
 
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,15 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/books")
 public class BookController {
 
-    private final BookRepository repository;
+    private final LibraryService library;
 
-    public BookController(BookRepository repository) {
-        this.repository = repository;
+    public BookController(LibraryService library) {
+        this.library = library;
     }
 
     @GetMapping
     public List<BookResponse> list() {
-        return repository.findAll(Sort.by("id")).stream()
+        return library.allBooks().stream()
                 .map(BookResponse::from)
                 .toList();
     }
@@ -33,21 +32,16 @@ public class BookController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BookResponse add(@Valid @RequestBody CreateBookRequest request) {
-        Book book = repository.save(new Book(request.title(), request.author()));
-        return BookResponse.from(book);
+        return BookResponse.from(library.add(request.title(), request.author()));
     }
 
     @PostMapping("/{id}/borrow")
     public BookResponse borrow(@PathVariable("id") Long id) {
-        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
-        book.borrow();
-        return BookResponse.from(repository.save(book));
+        return BookResponse.from(library.borrow(id));
     }
 
     @PostMapping("/{id}/return")
     public BookResponse giveBack(@PathVariable("id") Long id) {
-        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
-        book.giveBack();
-        return BookResponse.from(repository.save(book));
+        return BookResponse.from(library.giveBack(id));
     }
 }
