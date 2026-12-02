@@ -43,4 +43,11 @@ public class BookController {
         book.borrow();
         return BookResponse.from(repository.save(book));
     }
+
+    @PostMapping("/{id}/return")
+    public BookResponse giveBack(@PathVariable("id") Long id) {
+        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        book.giveBack();
+        return BookResponse.from(repository.save(book));
+    }
 }
