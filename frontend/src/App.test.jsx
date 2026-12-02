@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 
 function jsonResponse(body, status = 200) {
@@ -24,4 +25,22 @@ test('shows the books from the API', async () => {
   expect(screen.getByText('Robert C. Martin')).toBeInTheDocument();
   expect(screen.getByText('Available')).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith('/api/books');
+});
+
+test('adds a new book', async () => {
+  const refactoring = { id: 2, title: 'Refactoring', author: 'Martin Fowler', available: true };
+  fetch.mockReturnValueOnce(jsonResponse([])).mockReturnValueOnce(jsonResponse(refactoring, 201));
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.type(screen.getByLabelText('Title'), 'Refactoring');
+  await user.type(screen.getByLabelText('Author'), 'Martin Fowler');
+  await user.click(screen.getByRole('button', { name: 'Add book' }));
+
+  expect(await screen.findByText('Refactoring')).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith('/api/books', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'Refactoring', author: 'Martin Fowler' }),
+  });
 });
