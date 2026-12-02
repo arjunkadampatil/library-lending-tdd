@@ -2,13 +2,20 @@ package com.arjunkadam.library;
 
 public class Book {
 
+    private String title;
+    private String author;
+    private boolean borrowed;
+
     public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
     }
 
     public boolean isAvailable() {
-        return false;
+        return !borrowed;
     }
 
     public void borrow() {
+        borrowed = true;
     }
 }
