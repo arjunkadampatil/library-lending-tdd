@@ -20,4 +20,10 @@ class BookTest {
         book.borrow();
         assertFalse(book.isAvailable());
     }
+
+    @Test
+    void aBorrowedBookCannotBeBorrowedAgain() {
+        book.borrow();
+        assertThrows(BookAlreadyBorrowedException.class, book::borrow);
+    }
 }
