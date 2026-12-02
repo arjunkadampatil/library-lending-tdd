@@ -52,4 +52,16 @@ class BookControllerTest {
                                 """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void listsAllBooks() throws Exception {
+        repository.save(new Book("Clean Code", "Robert C. Martin"));
+        repository.save(new Book("Refactoring", "Martin Fowler"));
+
+        mvc.perform(get("/api/books"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].title").value("Clean Code"))
+                .andExpect(jsonPath("$[1].title").value("Refactoring"));
+    }
 }
