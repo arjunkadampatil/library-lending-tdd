@@ -91,4 +91,15 @@ class BookControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Book 999 not found"));
     }
+
+    @Test
+    void returnsABorrowedBook() throws Exception {
+        Book book = new Book("Clean Code", "Robert C. Martin");
+        book.borrow();
+        Book saved = repository.save(book);
+
+        mvc.perform(post("/api/books/{id}/return", saved.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(true));
+    }
 }
